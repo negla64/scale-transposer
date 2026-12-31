@@ -1,5 +1,9 @@
 # scale-transposer
 
+[![Tests](https://github.com/negla64/scale-transposer/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/negla64/scale-transposer/actions/workflows/tests.yml)
+![PHP](https://img.shields.io/badge/PHP-%5E8.2-777BB4?logo=php&logoColor=white)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A PHP library for musical transposition and note notation conversion.
 
 管の異なる楽器間での音名変換および半音単位の移調を行うPHPライブラリです。
