@@ -151,4 +151,57 @@ class ScaleTransposerTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
+    public function testCombinedConversion(): void
+    {
+        $transposer = new ScaleTransposer();
+
+        $result = $transposer->transpose(
+            text: 'ドれミ',
+            fromInstrument: InstrumentKey::BFlat,
+            toInstrument: InstrumentKey::EFlat,
+            semitones: 1,
+            inputNotation: Notation::Flat,
+            outputNotation: Notation::Sharp,
+        );
+
+        $this->assertSame('そラド', $result);
+    }
+
+    public function testInstrumentRoundTrip(): void
+    {
+        $transposer = new ScaleTransposer();
+
+        $original = "ドレミフ｜ソラシド\nれみそらし";
+
+        $converted = $transposer->transpose(
+            text: $original,
+            fromInstrument: InstrumentKey::BFlat,
+            toInstrument: InstrumentKey::EFlat,
+            outputNotation: Notation::Sharp,
+        );
+
+        $restored = $transposer->transpose(
+            text: $converted,
+            fromInstrument: InstrumentKey::EFlat,
+            toInstrument: InstrumentKey::BFlat,
+            inputNotation: Notation::Sharp,
+        );
+
+        $this->assertSame($original, $restored);
+    }
+
+    public function testSemitonesCancelInstrumentShift(): void
+    {
+        $transposer = new ScaleTransposer();
+
+        $result = $transposer->transpose(
+            text: 'ドレミフソラシ',
+            fromInstrument: InstrumentKey::C,
+            toInstrument: InstrumentKey::BFlat,
+            semitones: -2,
+        );
+
+        $this->assertSame('ドレミフソラシ', $result);
+    }
+
 }
