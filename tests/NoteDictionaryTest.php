@@ -66,6 +66,24 @@ class NoteDictionaryTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
+    public function testNegativeNumberThrowsException(): void
+    {
+        $dictionary = new NoteDictionary();
+
+        $this->expectException(\InvalidArgumentException::class);
+
+        $dictionary->toNote(-1);
+    }
+
+    public function testNumberAboveElevenThrowsException(): void
+    {
+        $dictionary = new NoteDictionary();
+
+        $this->expectException(\InvalidArgumentException::class);
+
+        $dictionary->toNote(12);
+    }
+
     public function testUnknownNoteReturnsNull(): void
     {
         $dictionary = new NoteDictionary();
@@ -75,4 +93,47 @@ class NoteDictionaryTest extends TestCase
         $this->assertNull($result);
     }
 
+    public static function numberProvider(): array
+    {
+        return [
+            'Flat: 0はド'  => [Notation::Flat, 0, 'ド'],
+            'Flat: 1はれ'  => [Notation::Flat, 1, 'れ'],
+            'Flat: 2はレ'  => [Notation::Flat, 2, 'レ'],
+            'Flat: 3はみ'  => [Notation::Flat, 3, 'み'],
+            'Flat: 4はミ'  => [Notation::Flat, 4, 'ミ'],
+            'Flat: 5はフ'  => [Notation::Flat, 5, 'フ'],
+            'Flat: 6はそ'  => [Notation::Flat, 6, 'そ'],
+            'Flat: 7はソ'  => [Notation::Flat, 7, 'ソ'],
+            'Flat: 8はら'  => [Notation::Flat, 8, 'ら'],
+            'Flat: 9はラ'  => [Notation::Flat, 9, 'ラ'],
+            'Flat: 10はし' => [Notation::Flat, 10, 'し'],
+            'Flat: 11はシ' => [Notation::Flat, 11, 'シ'],
+
+            'Sharp: 0はド'  => [Notation::Sharp, 0, 'ド'],
+            'Sharp: 1はど'  => [Notation::Sharp, 1, 'ど'],
+            'Sharp: 2はレ'  => [Notation::Sharp, 2, 'レ'],
+            'Sharp: 3はれ'  => [Notation::Sharp, 3, 'れ'],
+            'Sharp: 4はミ'  => [Notation::Sharp, 4, 'ミ'],
+            'Sharp: 5はフ'  => [Notation::Sharp, 5, 'フ'],
+            'Sharp: 6はふ'  => [Notation::Sharp, 6, 'ふ'],
+            'Sharp: 7はソ'  => [Notation::Sharp, 7, 'ソ'],
+            'Sharp: 8はそ'  => [Notation::Sharp, 8, 'そ'],
+            'Sharp: 9はラ'  => [Notation::Sharp, 9, 'ラ'],
+            'Sharp: 10はら' => [Notation::Sharp, 10, 'ら'],
+            'Sharp: 11はシ' => [Notation::Sharp, 11, 'シ'],
+        ];
+    }
+
+    #[DataProvider('numberProvider')]
+    public function testToNote(
+        Notation $notation,
+        int $number,
+        string $expected,
+    ): void {
+        $dictionary = new NoteDictionary($notation);
+
+        $result = $dictionary->toNote($number);
+
+        $this->assertSame($expected, $result);
+    }
 }

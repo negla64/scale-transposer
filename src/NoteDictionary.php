@@ -5,10 +5,13 @@ use Negla\ScaleTransposer\Enums\Notation;
 
 class NoteDictionary
 {
-    public function __construct(
-        private readonly Notation $notation = Notation::Flat,
-    ) {
 
+    private readonly Notation $notation;
+    private readonly array $reverseNotes;
+    public function __construct(Notation $notation = Notation::Flat)
+    {
+        $this->notation = $notation;
+        $this->reverseNotes = array_flip(self::NOTES);
     }
     private const NOTES = [
         'ド' => 0,
@@ -37,5 +40,26 @@ class NoteDictionary
         }
 
         return ($number + 12) % 12;
+    }
+
+    public function toNote(int $number): string
+    {
+        if ($number < 0 || $number > 11) {
+            throw new \InvalidArgumentException(
+                'Note number must be between 0 and 11.'
+            );
+        }
+
+        if (isset($this->reverseNotes[$number])) {
+            return $this->reverseNotes[$number];
+        }
+
+        $baseNumber = $number - $this->notation->value;
+
+        return mb_convert_kana(
+            $this->reverseNotes[$baseNumber],
+            'c',
+            'UTF-8'
+        );
     }
 }
