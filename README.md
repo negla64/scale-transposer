@@ -199,3 +199,10 @@ composer test
 ```bash
 vendor/bin/phpunit
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 negla64
+
