@@ -1,0 +1,27 @@
+{
+	"name": "negla64/scale-transposer",
+	"description": "A PHP library for musical transposition and note notation conversion.",
+	"type": "library",
+	"license": "proprietary",
+	"require": {
+		"php": "^8.2",
+		"ext-mbstring": "*"
+	},
+	"require-dev": {
+		"phpunit/phpunit": "^11.5"
+	},
+	"autoload": {
+		"psr-4": {
+			"Negla\\ScaleTransposer\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Negla\\ScaleTransposer\\Tests\\": "tests/"
+		}
+	},
+	"scripts": {
+		"test": "phpunit"
+	}
+}
+
