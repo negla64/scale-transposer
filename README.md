@@ -11,6 +11,10 @@ A PHP library for musical transposition and note notation conversion.
 カタカナとひらがなを組み合わせた独自の音名表記を採用し、すべての音を1文字で表現します。
 Word文書等でMSゴシックで歌詞と並べて書きやすいのです。
 
+## Demo
+
+[音階変換ツールを試す](https://cigneg.com/tool/transpose)
+
 ## Features
 
 - 管の異なる楽器間での音名変換
